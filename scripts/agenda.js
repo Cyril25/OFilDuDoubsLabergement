@@ -31,7 +31,21 @@
     const esc = (s) => (s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const monthKey = (s) => s.slice(0, 7);
     const monthLabel = (s) => { const t = D(s).toLocaleDateString(locale, { month: 'long', year: 'numeric' }); return t.charAt(0).toUpperCase() + t.slice(1); };
-    const today = new Date().toISOString().slice(0, 10);
+    // Date du jour à Paris : toISOString() donnerait encore la veille entre minuit et 1 h ou 2 h
+    const today = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+
+    // Le fichier peut dater de la veille (cron GitHub en retard) : on retire les événements
+    // terminés et on recalcule `next`, avec la même règle que scripts/build-agenda.js.
+    function actualiser(events) {
+        return (events || []).filter(e => {
+            if (!e.end || e.end < today) return false;
+            if (e.next >= today) return true;
+            if (!e.recurring) { e.next = today; return true; }      // en cours
+            if (!e.dates) return false;                             // ancien fichier : prochaine date inconnue
+            e.next = e.dates.find(s => s >= today) || today;
+            return true;
+        });
+    }
 
     // --- Filtres par catégorie + recherche ---
     const CATS = [
@@ -382,6 +396,7 @@
                     .then(r => r.ok ? r.json() : Promise.reject(r.status))
                     .then(json => {
                         data = json;
+                        data.events = actualiser(json.events);
                         const upd = document.getElementById('agenda-updated');
                         if (upd && json.generated) {
                             upd.textContent = T.ag_updated + ' ' +

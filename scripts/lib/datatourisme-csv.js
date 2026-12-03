@@ -46,6 +46,14 @@ const siteOf = (s) => {
   return first || undefined;
 };
 
+/**
+ * Dates à venir d'un événement récurrent (30 au plus), gardées dans agenda.json pour que la
+ * page retrouve seule la prochaine quand le fichier date de la veille.
+ */
+function prochainesDates(starts, today) {
+  return [...new Set(starts)].filter(s => s >= today).slice(0, 30);
+}
+
 /** "2026-09-02<->2026-09-02|2026-09-09<->2026-09-09" → { starts, ends } triés, dédoublonnés */
 function periodsOf(s) {
   const starts = new Set(), ends = new Set();
@@ -119,6 +127,7 @@ function eventsFromCsv(text, o) {
       dist: Math.round(dist * 10) / 10,
       start: starts[0], end: lastEnd, next,
       recurring: recurring || undefined,
+      dates: recurring ? prochainesDates(starts, o.today) : undefined,
       cat: o.catFromTypes(typesOf(r[col.Categories_de_POI])),
       url: siteOf(r[col.Contacts_du_POI]),
       desc: desc ? { fr: desc } : undefined,
@@ -132,4 +141,4 @@ function eventsFromCsv(text, o) {
 const normName = (s) => String(s || '').toLowerCase().normalize('NFD')
   .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 
-module.exports = { parseCsv, eventsFromCsv, normName, typesOf };
+module.exports = { parseCsv, eventsFromCsv, normName, typesOf, prochainesDates };

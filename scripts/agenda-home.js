@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', function () {
     fetch('/data/agenda-home.json', { cache: 'no-cache' })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
+            // Le fichier peut dater de la veille (cron en retard) : ne rien proposer de déjà passé
+            var today = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+            if (d && d.picks) d.picks = d.picks.filter(function (p) { return p.date >= today; });
             if (!d || !d.picks || !d.picks.length) { bloc.hidden = true; return; }
             var count = document.getElementById('aghome-count');
             if (count && tr.aghome_count) count.textContent = tr.aghome_count.replace('{n}', d.count);

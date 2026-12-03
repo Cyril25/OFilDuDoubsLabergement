@@ -12,7 +12,7 @@
  * les préfixes JSON-LD (dc:, schema:, ebucore:, foaf:) et note les langues @fr.
  */
 const fs = require('fs'), path = require('path');
-const { eventsFromCsv, normName } = require('./lib/datatourisme-csv.js');
+const { eventsFromCsv, normName, prochainesDates } = require('./lib/datatourisme-csv.js');
 
 const LAT = 46.7689, LON = 6.2807;            // Labergement-Sainte-Marie
 const RADIUS = parseFloat(process.argv[4] || '20');
@@ -149,6 +149,7 @@ for (const f of (fluxOk ? walk(objectsDir) : [])) {
     title, city, dist: Math.round(dist * 10) / 10,
     start: starts[0], end: lastEnd, next,
     recurring: recurring || undefined,
+    dates: recurring ? prochainesDates(starts, today) : undefined,
     cat: catFromTypes(o['@type'] || o.type),
     img, url, desc: desc || undefined,
   });
@@ -296,6 +297,7 @@ async function mergeTourinsoft() {
       dist: Math.round(haversine(lat, lon) * 10) / 10,
       start: starts[0], end: lastEnd, next,
       recurring: recurring || undefined,
+      dates: recurring ? prochainesDates(starts, today) : undefined,
       cat: catFromTitle(nom),
       img: urls[0] || undefined,
       gallery: urls.length > 1 ? urls.slice(1, 4) : undefined,
