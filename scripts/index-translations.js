@@ -34,6 +34,8 @@ const dataTranslations = {
         description1: "Situé au cœur du village de Labergement-Sainte-Marie, notre logement O'Fil du Doubs vous accueille dans un cadre paisible et enchanteur.",
         description2: "Surplombant la rivière du Doubs, c'est l'endroit idéal pour se ressourcer en toutes saisons et pour explorer le Doubs.",
         description3: "Nous serions ravis de vous accueillir !",
+        noel_titre: "🎄 Joyeuses fêtes de Noël !",
+        noel_texte: "Alisson et Cyril vous souhaitent de belles fêtes, pleines de chaleur et de moments partagés.",
         
         // Témoignages
         reviews_title: "Ce que nos voyageurs disent",
@@ -95,6 +97,8 @@ const dataTranslations = {
         description1: "Located in the heart of the village of Labergement-Sainte-Marie, our O'Fil du Doubs accommodation welcomes you in a peaceful and enchanting setting.",
         description2: "Overlooking the river Doubs, it is the ideal place to recharge in every season and to explore the Doubs.",
         description3: "We would be delighted to welcome you!",
+        noel_titre: "🎄 Merry Christmas!",
+        noel_texte: "Alisson and Cyril wish you a wonderful festive season, full of warmth and shared moments.",
         
         reviews_title: "What our guests say",
         review_wissem: "Excellent accommodation, a responsive and warm host, not far from the Swiss border by car, a quiet and pleasant setting — honestly, I highly recommend it.",
@@ -155,6 +159,8 @@ const dataTranslations = {
         description1: "Im Herzen des Dorfes Labergement-Sainte-Marie gelegen, empfängt Sie unsere Unterkunft O'Fil du Doubs in einer ruhigen und bezaubernden Umgebung.",
         description2: "Oberhalb des Flusses Doubs gelegen, ist sie der ideale Ort, um zu jeder Jahreszeit neue Kraft zu tanken und das Département Doubs zu entdecken.",
         description3: "Wir würden uns freuen, Sie bei uns willkommen zu heißen!",
+        noel_titre: "🎄 Frohe Weihnachten!",
+        noel_texte: "Alisson und Cyril wünschen Ihnen schöne Festtage voller Wärme und gemeinsamer Momente.",
 
         reviews_title: "Was unsere Gäste sagen",
         review_wissem: "Ausgezeichnete Unterkunft, ein reaktionsschneller und herzlicher Gastgeber, mit dem Auto nicht weit von der Schweizer Grenze, ruhige und angenehme Umgebung — ehrlich gesagt, ich kann sie sehr empfehlen.",
@@ -215,6 +221,8 @@ const dataTranslations = {
         description1: "In het hart van het dorp Labergement-Sainte-Marie verwelkomt onze accommodatie O'Fil du Doubs u in een rustige en betoverende omgeving.",
         description2: "Met uitzicht over de rivier de Doubs is het de ideale plek om in elk seizoen op te laden en de Doubs te ontdekken.",
         description3: "We zouden u graag verwelkomen!",
+        noel_titre: "🎄 Vrolijk kerstfeest!",
+        noel_texte: "Alisson en Cyril wensen u fijne feestdagen, vol warmte en gezellige momenten samen.",
 
         reviews_title: "Wat onze gasten zeggen",
         review_wissem: "Uitstekend verblijf, een attente en hartelijke gastheer, met de auto niet ver van de Zwitserse grens, een rustige en aangename omgeving — eerlijk gezegd raad ik het van harte aan.",
@@ -275,6 +283,8 @@ const dataTranslations = {
         description1: "Situado en el corazón del pueblo de Labergement-Sainte-Marie, nuestro alojamiento O'Fil du Doubs le recibe en un entorno tranquilo y encantador.",
         description2: "Con vistas al río Doubs, es el lugar ideal para recargar energías en cualquier estación y para explorar el Doubs.",
         description3: "¡Estaremos encantados de recibirle!",
+        noel_titre: "🎄 ¡Feliz Navidad!",
+        noel_texte: "Alisson y Cyril le desean unas felices fiestas, llenas de calidez y momentos compartidos.",
 
         reviews_title: "Lo que dicen nuestros viajeros",
         review_wissem: "Alojamiento excelente, anfitrión atento y cordial, no está lejos de la frontera suiza en coche, entorno tranquilo y agradable; sinceramente, lo recomiendo encarecidamente.",
@@ -335,6 +345,8 @@ const dataTranslations = {
         description1: "Situato nel cuore del villaggio di Labergement-Sainte-Marie, il nostro alloggio O'Fil du Doubs vi accoglie in un ambiente tranquillo e incantevole.",
         description2: "Affacciato sul fiume Doubs, è il luogo ideale per ricaricarsi in ogni stagione e per esplorare il Doubs.",
         description3: "Saremmo lieti di accogliervi!",
+        noel_titre: "🎄 Buon Natale!",
+        noel_texte: "Alisson e Cyril vi augurano buone feste, piene di calore e di momenti condivisi.",
 
         reviews_title: "Cosa dicono i nostri ospiti",
         review_wissem: "Alloggio eccellente, host reattivo e cordiale, non lontano dal confine svizzero in auto, ambiente tranquillo e piacevole; onestamente, lo consiglio vivamente.",
@@ -395,6 +407,8 @@ const dataTranslations = {
         description1: "Situado no coração da vila de Labergement-Sainte-Marie, o nosso alojamento O'Fil du Doubs acolhe-o num ambiente tranquilo e encantador.",
         description2: "Com vista sobre o rio Doubs, é o lugar ideal para recarregar energias em qualquer estação e para explorar o Doubs.",
         description3: "Teremos todo o prazer em recebê-lo!",
+        noel_titre: "🎄 Feliz Natal!",
+        noel_texte: "Alisson e Cyril desejam-lhe boas festas, cheias de calor e de momentos partilhados.",
 
         reviews_title: "O que dizem os nossos hóspedes",
         review_wissem: "Alojamento excelente, anfitrião atento e acolhedor, não fica longe da fronteira suíça de carro, ambiente calmo e agradável; sinceramente, recomendo-o vivamente.",

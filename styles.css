@@ -1740,3 +1740,23 @@ header h1, header h2, header h3, header p, header .h1-kw {
     .terroir-band strong { font-size: 1.2rem; }
     .accords-table td:first-child { width: auto; }
 }
+
+/* Message de Noël (accueil), à retirer après les fêtes */
+.message-noel {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 20px 25px;
+    box-sizing: border-box;
+    text-align: center;
+    background: var(--accent-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+}
+.message-noel p { margin: 0; text-align: center; }
+.message-noel .message-noel-titre {
+    margin-bottom: 8px;
+    font-family: var(--font-title);
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    color: var(--primary-color);
+}
