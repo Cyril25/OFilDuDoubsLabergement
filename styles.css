@@ -1727,8 +1727,6 @@ header h1, header h2, header h3, header p, header .h1-kw {
 
 .trouver-list { max-width: 860px; margin: 0 auto; padding-left: 20px; text-align: left; line-height: 1.75; }
 .trouver-list li { margin-bottom: 8px; }
-.terroir-credits { margin: 6px 0 0; text-align: center; font-size: .78rem; color: #888; }
-.terroir-credits a { color: inherit; }
 
 @media (max-width: 768px) {
     .t-grid { gap: 16px; }

@@ -3,13 +3,6 @@
 // Clés « .classe » : appliquées à tous les éléments de la classe (libellés répétés des cartes).
 // Mention sanitaire (loi Évin) : la phrase française reste, suivie de sa traduction.
 const TERROIR_LEGAL_FR = "L'abus d'alcool est dangereux pour la santé, à consommer avec modération.";
-const TERROIR_LNK = {
-    vig: "https://commons.wikimedia.org/wiki/File:IMG_Vignoble_de_Chateau-Chalon_2.JPG",
-    tuye: "https://commons.wikimedia.org/wiki/File:S%C3%A9chage_fumage_de_jambon_en_tuy%C3%A9_du_Haut-Doubs.jpg",
-    mort: "https://commons.wikimedia.org/wiki/File:Saucisse_de_Morteau_0001.jpg",
-    by3: (l) => "https://creativecommons.org/licenses/by-sa/3.0/deed." + l
-};
-const terroirA = (href, txt) => "<a href='" + href + "' target='_blank' rel='noopener'>" + txt + "</a>";
 
 const dataTranslations = {
     en: {
@@ -146,7 +139,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Cheeses</strong>: the Fruitière des Lacs in the village, where you can watch Comté and Morbier being made every morning; the Fromagerie du Mont d'Or in Métabief; the Comté ripening cellars at Fort Saint-Antoine.",
         "trouver_meat": "<strong>Cured meats</strong>: the Boucherie Paillard Frères in the village, which also lets you discover its tuyé.",
         "cta_dispo": "Check availability and rates",
-        "credits_text": "Photos: Château-Chalon vineyards by " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("en"), "CC BY-SA 3.0") + "); hams in the tuyé and Morteau sausages by Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), via Wikimedia Commons.",
         "footer_contact_title": "Contact us",
         "footer_links_title": "Quick Links",
         "footer_link_home": "Home",
@@ -293,7 +285,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Käse</strong>: die Fruitière des Lacs im Dorf, wo Sie jeden Morgen bei der Herstellung von Comté und Morbier zusehen können; die Fromagerie du Mont d'Or in Métabief; die Comté-Reifekeller im Fort Saint-Antoine.",
         "trouver_meat": "<strong>Räucherwaren</strong>: die Boucherie Paillard Frères im Dorf, die auch ihren Tuyé zeigt.",
         "cta_dispo": "Verfügbarkeit und Preise ansehen",
-        "credits_text": "Fotos: Weinberge von Château-Chalon von " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("de"), "CC BY-SA 3.0") + "); Schinken im Tuyé und Saucisses de Morteau von Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), über Wikimedia Commons.",
         "footer_contact_title": "Kontaktieren Sie uns",
         "footer_links_title": "Schnelllinks",
         "footer_link_home": "Startseite",
@@ -440,7 +431,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Kaas</strong>: de Fruitière des Lacs in het dorp, waar u elke ochtend kunt zien hoe Comté en Morbier worden gemaakt; de Fromagerie du Mont d'Or in Métabief; de rijpingskelders van de Comté in Fort Saint-Antoine.",
         "trouver_meat": "<strong>Vleeswaren</strong>: de Boucherie Paillard Frères in het dorp, waar u ook de tuyé kunt bezichtigen.",
         "cta_dispo": "Beschikbaarheid en prijzen bekijken",
-        "credits_text": "Foto's: wijngaarden van Château-Chalon door " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("nl"), "CC BY-SA 3.0") + "); hammen in de tuyé en saucisses de Morteau door Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), via Wikimedia Commons.",
         "footer_contact_title": "Neem contact op",
         "footer_links_title": "Snelle links",
         "footer_link_home": "Home",
@@ -587,7 +577,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Quesos</strong>: la Fruitière des Lacs, en el pueblo, donde cada mañana se puede ver la elaboración del Comté y del Morbier; la Fromagerie du Mont d'Or en Métabief; las bodegas de maduración del Comté en el Fort Saint-Antoine.",
         "trouver_meat": "<strong>Embutidos</strong>: la Boucherie Paillard Frères, en el pueblo, que también enseña su tuyé.",
         "cta_dispo": "Ver disponibilidad y tarifas",
-        "credits_text": "Fotos: viñedos de Château-Chalon por " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("es"), "CC BY-SA 3.0") + "); jamones en el tuyé y salchichas de Morteau por Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), vía Wikimedia Commons.",
         "footer_contact_title": "Contáctanos",
         "footer_links_title": "Enlaces rápidos",
         "footer_link_home": "Inicio",
@@ -734,7 +723,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Formaggi</strong>: la Fruitière des Lacs, in paese, dove ogni mattina si può assistere alla produzione del Comté e del Morbier; la Fromagerie du Mont d'Or a Métabief; le cantine di stagionatura del Comté al Fort Saint-Antoine.",
         "trouver_meat": "<strong>Salumi</strong>: la Boucherie Paillard Frères, in paese, che fa anche scoprire il suo tuyé.",
         "cta_dispo": "Vedi disponibilità e tariffe",
-        "credits_text": "Foto: vigneti di Château-Chalon di " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("it"), "CC BY-SA 3.0") + "); prosciutti nel tuyé e salsicce di Morteau di Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), tramite Wikimedia Commons.",
         "footer_contact_title": "Contattaci",
         "footer_links_title": "Link rapidi",
         "footer_link_home": "Home",
@@ -881,7 +869,6 @@ const dataTranslations = {
         "trouver_cheese": "<strong>Queijos</strong>: a Fruitière des Lacs, na aldeia, onde todas as manhãs pode ver o fabrico do Comté e do Morbier; a Fromagerie du Mont d'Or em Métabief; as caves de cura do Comté no Fort Saint-Antoine.",
         "trouver_meat": "<strong>Enchidos</strong>: a Boucherie Paillard Frères, na aldeia, que também dá a conhecer o seu tuyé.",
         "cta_dispo": "Ver disponibilidade e preços",
-        "credits_text": "Fotografias: vinhas de Château-Chalon por " + terroirA(TERROIR_LNK.vig, "Mpmpmp") + " (" + terroirA(TERROIR_LNK.by3("pt"), "CC BY-SA 3.0") + "); presuntos no tuyé e salsichas de Morteau por Arnaud 25 (" + terroirA(TERROIR_LNK.tuye, "CC BY-SA 4.0") + ", " + terroirA(TERROIR_LNK.mort, "CC BY-SA 3.0") + "), via Wikimedia Commons.",
         "footer_contact_title": "Contacte-nos",
         "footer_links_title": "Links rápidos",
         "footer_link_home": "Início",
