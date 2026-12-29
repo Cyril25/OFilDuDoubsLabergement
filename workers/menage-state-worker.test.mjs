@@ -146,6 +146,39 @@ test('un bloc en cours dont le flux montre un début plus ancien : le flux fait 
     assert.equal(debutFluxDe(r.evenements[0]), undefined);
 });
 
+test('Airbnb colle la journée vide au bloc du lendemain : le début connu est gardé', () => {
+    const cle = 'airbnb|2027-01-02';
+    const etapes = [
+        // [aujourd'hui, début dans le flux, début servi]
+        ['2026-12-17', '2026-12-19', '20261219'],
+        ['2026-12-18', '2026-12-18', '20261219'], // journée vide collée
+        ['2026-12-19', '2026-12-18', '20261219'], // flux en retard d'un jour
+        ['2026-12-19', '2026-12-19', '20261219'],
+        ['2026-12-29', '2026-12-27', '20261219'], // séjour en cours, rogné
+    ];
+    let memoire = {};
+    let journaux = 0;
+    for (const [today, flux, servi] of etapes) {
+        const r = restituerBlocsRognes([fluxAirbnb(blocAirbnb(flux, '2027-01-02'))], memoire, today);
+        memoire = r.memoire;
+        journaux += r.journaux.length;
+        assert.equal(debutDe(r.evenements[0]), servi, today);
+        assert.equal(memoire[cle].debut, '2026-12-19', today);
+    }
+    assert.equal(journaux, 1);
+});
+
+test('début avancé d un jour mais encore à venir, ou chez Booking : le flux fait foi', () => {
+    let r = restituerBlocsRognes([fluxAirbnb(blocAirbnb('2026-12-18', '2027-01-02'))],
+        { 'airbnb|2027-01-02': { debut: '2026-12-19', vu: '2026-11-14' } }, '2026-12-10');
+    assert.equal(r.memoire['airbnb|2027-01-02'].debut, '2026-12-18');
+    assert.equal(debutDe(r.evenements[0]), '20261218');
+
+    r = restituerBlocsRognes([fluxBooking(booking('2026-12-18', '2027-01-02'))],
+        { 'booking|2027-01-02': { debut: '2026-12-19', vu: '2026-11-14' } }, '2026-12-18');
+    assert.equal(r.memoire['booking|2027-01-02'].debut, '2026-12-18');
+});
+
 test('les deux plateformes sont mémorisées séparément', () => {
     const memoire = {
         'booking|2026-11-13': { debut: '2026-11-09', vu: '2026-11-08' },

@@ -206,6 +206,18 @@ function restituerDebut(event, debutOrigine, debutFlux) {
     );
 }
 
+// ⚠ AIRBNB COLLE LA JOURNÉE VIDE EN COURS AU BLOC QUI COMMENCE LE LENDEMAIN.
+// Logement vide le 18/12/2026, bloc 19/12 → 02/01 : le flux du 18 donnait
+// 18/12 → 02/01, et ce faux début restait ensuite figé (rappels Telegram un
+// jour trop tôt). Le flux pouvant avoir un ou deux jours de retard, on teste
+// « exactement la veille du début connu, et déjà commencé » plutôt que
+// « aujourd'hui ». Un début avancé d'un jour encore à venir reste suivi.
+function estJourneeVideCollee(plateforme, debutFlux, debutConnu, today) {
+    return plateforme === 'airbnb'
+        && debutFlux <= today
+        && Date.parse(debutConnu) - Date.parse(debutFlux) === 86400000;
+}
+
 // Fonction pure (testée dans menage-state-worker.test.mjs).
 //   flux    : [{ plateforme, texte }] — le texte iCal brut de chaque plateforme
 //   memoire : objet lu en D1 (jamais modifié : une copie est rendue)
@@ -237,6 +249,9 @@ function restituerBlocsRognes(flux, memoire, today) {
             if (!mem) {
                 if (plusieursJours) apres[cle] = { debut: start, vu: today };
                 evenements.push(event);
+            } else if (estJourneeVideCollee(plateforme, start, mem.debut, today)) {
+                // Le séjour connu garde son début : la mémoire ne bouge pas.
+                evenements.push(restituerDebut(event, mem.debut, start));
             } else if (mem.debut > today || start < mem.debut) {
                 // Bloc encore à venir (l'hôte peut le déplacer) ou début plus
                 // ancien que celui mémorisé : le flux fait foi.
