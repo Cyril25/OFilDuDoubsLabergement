@@ -933,6 +933,26 @@ footer {
 }
 .contact-form .btn-submit:hover { background: var(--secondary-color); }
 
+/* Demande de séjour (dispo.html) */
+#demande { margin-top: 30px; scroll-margin-top: 90px; }
+#demande h3 { margin-top: 0; text-align: center; }
+#demande input, #demande select, #demande textarea { font: inherit; }
+#demande select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; background: #fff; }
+#demande .btn-submit { display: block; margin: 0 auto; font: inherit; font-weight: bold; }
+#demande .btn-submit:disabled { opacity: 0.6; cursor: default; }
+.ds-aide { text-align: center; }
+.ds-ligne { display: grid; grid-template-columns: 1fr 1fr 110px; gap: 0 15px; }
+.ds-ligne .form-group { min-width: 0; }
+.contact-form .ds-resume { padding: 10px; border-radius: 5px; background: var(--accent-color); text-align: center; font-weight: bold; }
+.contact-form .ds-erreur { color: #b3261e; text-align: center; }
+.contact-form .ds-note { margin: 12px 0 0; font-size: 0.9em; text-align: center; }
+#ds_statut { text-align: center; }
+#calendar .fc-daygrid-day:not(.fc-day-past) { cursor: pointer; }
+/* Le clic traverse les séjours affichés : on peut partir le jour où un autre arrive */
+#calendar .fc-event { pointer-events: none; }
+#calendar .fc-bg-event.ds-choix { background: #2e9e5b !important; opacity: 0.4; }
+@media (max-width: 600px) { .ds-ligne { grid-template-columns: 1fr; } }
+
 #calendar {
     margin: 20px auto; max-width: 800px; background: white; border: 1px solid #ddd;
     border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 20px; min-height: 400px;

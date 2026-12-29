@@ -39,6 +39,7 @@
     <script src="/scripts/menu-translations.js" defer=""></script>
     <script src="/scripts/dispo-translations.js" defer=""></script>
     <script src="/scripts/applyTranslations.js" defer=""></script>
+    <script src="/scripts/demande-sejour.js" defer=""></script>
     <script src="/scripts/ui.js" defer=""></script>
 
     <style>
@@ -232,7 +233,57 @@
         <section>
             <h2 id="availability_section">Disponibilidade</h2>
 
+            <p id="ds_aide" class="ds-aide">Escolha no calendário a chegada e depois a partida, e envie-nos o seu pedido. Estadia mínima: 2 noites.</p>
+
             <div id="calendar"></div>
+
+            <form id="demande" class="contact-form" action="https://formspree.io/f/mzzeqqyl" method="POST">
+                <h3 id="ds_titre">O seu pedido de estadia</h3>
+                <p id="ds_resume" class="ds-resume" role="status">Clique no dia de chegada no calendário</p>
+                <p id="ds_panne" class="ds-erreur" hidden="">Não foi possível carregar o calendário: verificaremos as suas datas ao responder.</p>
+                <div class="ds-ligne">
+                    <div class="form-group">
+                        <label for="ds_arrivee" id="ds_l_arrivee">Chegada</label>
+                        <input type="date" id="ds_arrivee" name="arrivee" required="">
+                    </div>
+                    <div class="form-group">
+                        <label for="ds_depart" id="ds_l_depart">Partida</label>
+                        <input type="date" id="ds_depart" name="depart" required="">
+                    </div>
+                    <div class="form-group">
+                        <label for="ds_personnes" id="ds_l_personnes">Pessoas</label>
+                        <select id="ds_personnes" name="personnes">
+                            <option>1</option>
+                            <option selected="">2</option>
+                            <option>3</option>
+                            <option>4</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="ds_nom" id="ds_l_nom">Nome</label>
+                    <input type="text" id="ds_nom" name="name" autocomplete="name" required="">
+                </div>
+                <div class="form-group">
+                    <label for="ds_email" id="ds_l_email">Email</label>
+                    <input type="email" id="ds_email" name="email" autocomplete="email" required="">
+                </div>
+                <div class="form-group">
+                    <label for="ds_tel" id="ds_l_tel">Telefone (opcional)</label>
+                    <input type="tel" id="ds_tel" name="phone" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                    <label for="ds_message" id="ds_l_message">Mensagem (opcional)</label>
+                    <textarea id="ds_message" name="message" rows="3" placeholder="Crianças, animal, hora de chegada…"></textarea>
+                </div>
+                <div style="position: absolute; left: -9999px;" aria-hidden="true">
+                    <label for="ds_website">Ne pas remplir ce champ :</label>
+                    <input type="text" id="ds_website" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <button type="submit" class="btn-submit" id="ds_envoyer">Enviar o meu pedido</button>
+                <p id="ds_note" class="ds-note">Sem compromisso: respondemos com o preço da estadia e nada é reservado sem o seu acordo.</p>
+                <p id="ds_statut" role="status"></p>
+            </form>
 
             <p id="airbnb_info" style="margin-top: 30px;">Para consultar tarifas ou obter mais informações, pode contactar-nos através do formulário de contacto ou aceder às tarifas atualizadas diretamente no Airbnb através do link abaixo.</p>
 
@@ -287,7 +338,7 @@
             </div>
 
             <div style="text-align:center; margin-top: 1.5rem;">
-                <a href="/pt/contact.html" class="btn-maps" id="rates_cta"><i class="fas fa-envelope"></i> Contacte-nos para um orçamento</a>
+                <a href="#demande" class="btn-maps" id="rates_cta"><i class="fas fa-envelope"></i> Pedir orçamento para as suas datas</a>
             </div>
         </section>
 
@@ -351,10 +402,6 @@
         .fc-day-past .fc-daygrid-day-number {
             color: #bbb !important;
         }
-        /* Masquer les événements sur les jours passés */
-        .fc-day-past .fc-event {
-            display: none !important;
-        }
         /* Jour d'aujourd'hui bien visible */
         .fc-day-today {
             background-color: #e6f7ff !important;
@@ -392,22 +439,27 @@
         });
         calendar.render();
 
-        fetch('https://menage-state.cyril-samson41.workers.dev/ical')
-            .then(response => response.text())
+        // Lu aussi par scripts/demande-sejour.js (null si le calendrier est illisible)
+        window.sejoursOccupes = fetch('https://menage-state.cyril-samson41.workers.dev/ical')
+            .then(response => {
+                if (!response.ok) throw new Error('HTTP ' + response.status);
+                return response.text();
+            })
             .then(data => {
                 const events = parseICS(data);
                 updateCalendar(events);
+                return events;
             })
             .catch(error => {
                 console.error('Erreur lors de la récupération du fichier iCal:', error);
+                return null;
             });
 
         function parseICS(icsData) {
             const events = [];
             const eventPattern = /BEGIN:VEVENT[\s\S]+?END:VEVENT/g;
             const eventsRaw = icsData.match(eventPattern);
-            const today = new Date();
-            today.setHours(0, 0, 0, 0);
+            const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
             if (eventsRaw) {
                 eventsRaw.forEach(event => {
@@ -420,14 +472,16 @@
                     const endDate = event.match(datePatternEnd);
 
                     if (summary && startDate && endDate) {
-                        const endDateObj = new Date(formatDate(endDate[1]));
+                        const start = formatDate(startDate[1]);
+                        const end = formatDate(endDate[1]);
                         // Ne pas afficher les événements entièrement passés
-                        if (endDateObj < today) return;
+                        if (end <= today) return;
 
                         events.push({
                             title: UNAVAIL[pageLang] || 'Indisponible',
-                            start: formatDate(startDate[1]),
-                            end: formatDate(endDate[1])
+                            // Un séjour en cours est affiché à partir d'aujourd'hui, pas sur les jours passés
+                            start: start < today ? today : start,
+                            end: end
                         });
                     }
                 });
