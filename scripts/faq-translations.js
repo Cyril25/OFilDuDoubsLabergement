@@ -5,7 +5,7 @@ const dataTranslations = {
         "subtitle": "Tout savoir avant de réserver votre séjour",
         "introduction": "Les réponses aux questions que l'on nous pose le plus souvent. Vous ne trouvez pas la vôtre ? <a href=\"contact.html\">Écrivez-nous</a> ou appelez-nous, nous serons ravis de vous répondre.",
         "faq_q1": "Combien de personnes peut-on accueillir ?",
-        "faq_a1": "Jusqu'à 4 voyageurs, dans deux chambres équipées chacune d'un lit double. Un lit parapluie et une chaise haute sont disponibles pour les bébés.",
+        "faq_a1": "Jusqu'à 4 voyageurs, dans deux chambres équipées chacune d'un lit double. Un lit parapluie et une chaise haute sont disponibles pour les bébés. Vous êtes 5 ou 6 ? Il existe aussi <a href=\"https://lefuverat.ofildudoubs.fr/\">Le Fuverat</a>, à Labergement-Sainte-Marie.",
         "faq_q2": "Quels sont les horaires d'arrivée et de départ ?",
         "faq_a2": "Arrivée entre 17 h et 22 h, avec remise des clés en main propre ou via une boîte à clés selon nos disponibilités. Départ avant 11 h.",
         "faq_q3": "Les animaux sont-ils acceptés ?",
