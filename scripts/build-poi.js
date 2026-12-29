@@ -59,7 +59,13 @@ function categorize(esType, src) {
 
 const SOURCE_FIELDS = ['nom', 'descom', 'position', 'commune', 'cp', 'web', 'mail', 'tel', 'telcellulaire', 'photos', 'type', 'oi_nom', 'categorie'];
 
-async function fetchType(esType) {
+// La source a des pannes passagères (5 crons en échec en décembre 2026) : on réessaie
+// après ces pauses (en secondes) avant d'abandonner.
+const PAUSES_S = [5, 15, 30, 60];
+const DELAI_MAX_MS = 60000;
+const pause = (s) => new Promise((r) => setTimeout(r, s * 1000));
+
+async function interroger(esType) {
   const body = {
     size: 5000,
     _source: SOURCE_FIELDS,
@@ -69,10 +75,34 @@ async function fetchType(esType) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(DELAI_MAX_MS),
   });
-  if (!r.ok) throw new Error(`${esType} HTTP ${r.status}`);
+  if (!r.ok) {
+    const e = new Error(`HTTP ${r.status}`);
+    // Requête refusée : réessayer n'y changerait rien
+    e.definitif = r.status >= 400 && r.status < 500 && r.status !== 408 && r.status !== 429;
+    throw e;
+  }
   const j = await r.json();
-  return (j.hits && j.hits.hits) || [];
+  const hits = j.hits && j.hits.hits;
+  // Une réponse vide ou partielle effacerait des POI du site : on la traite comme une panne
+  if (!Array.isArray(hits) || !hits.length) throw new Error('réponse sans résultat');
+  if (j.timed_out || (j._shards && j._shards.failed)) throw new Error('réponse partielle');
+  return hits;
+}
+
+async function fetchType(esType) {
+  for (let essai = 0; ; essai++) {
+    try {
+      return await interroger(esType);
+    } catch (e) {
+      const cause = e.cause && (e.cause.code || e.cause.message);
+      const detail = `${esType} : ${e.message}${cause ? ` (${cause})` : ''}`;
+      if (e.definitif || essai >= PAUSES_S.length) throw new Error(`${detail}, abandon après ${essai + 1} essai(s)`);
+      console.error(`${detail}, nouvel essai dans ${PAUSES_S[essai]} s`);
+      await pause(PAUSES_S[essai]);
+    }
+  }
 }
 
 (async function () {
