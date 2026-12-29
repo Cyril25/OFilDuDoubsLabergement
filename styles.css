@@ -1606,6 +1606,10 @@ header.header2.header-ete {
 .season-gallery a:hover img { transform: scale(1.05); }
 @media (max-width: 768px) {
     .season-gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .season-gallery a:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+}
+@media (min-width: 769px) {
+    .season-gallery:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, 1fr); }
 }
 
 /* Accueil : « Cette semaine autour du logement » */
