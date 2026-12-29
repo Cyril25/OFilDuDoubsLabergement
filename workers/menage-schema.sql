@@ -50,3 +50,22 @@ CREATE TABLE IF NOT EXISTS journal (
     detail  TEXT
 );
 CREATE INDEX IF NOT EXISTS journal_par_arrivee ON journal (arrivee);
+
+-- Demandes envoyées depuis le site (dispo.html et contact.html). Copie de sûreté
+-- du mail Formspree : le notifieur Telegram (dépôt Admin) lit les lignes dont
+-- telegram_le est NULL, les annonce, puis le remplit. Effacées après 12 mois
+-- (durée annoncée dans mentions.html).
+CREATE TABLE IF NOT EXISTS demandes (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    le          TEXT NOT NULL,     -- ISO 8601
+    page        TEXT NOT NULL,     -- 'dispo' ou 'contact'
+    nom         TEXT NOT NULL,
+    email       TEXT NOT NULL,
+    telephone   TEXT,
+    message     TEXT,
+    arrivee     TEXT,              -- AAAA-MM-JJ, page dispo seulement
+    depart      TEXT,
+    personnes   INTEGER,
+    langue      TEXT,
+    telegram_le TEXT               -- NULL = pas encore annoncée
+);

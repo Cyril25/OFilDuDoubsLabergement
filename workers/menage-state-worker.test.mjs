@@ -6,7 +6,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { restituerBlocsRognes, isOneDayBlock, updateCheckoutsFromFeed } from './menage-state-worker.js';
+import { restituerBlocsRognes, isOneDayBlock, updateCheckoutsFromFeed, analyserDemande } from './menage-state-worker.js';
 
 const EOL = '\r\n';
 
@@ -252,4 +252,21 @@ test('dernière nuit d un séjour Booking : sans restitution le départ est perd
     const departs = avec.ecrits.find(s => s.sql.includes('departs_a_venir'));
     assert.ok(departs, 'une écriture de departs_a_venir attendue');
     assert.equal(departs.args[0], JSON.stringify([jour(1)]));
+});
+
+// --- Demandes des visiteurs ---
+
+test('demande de séjour : champs repris, nettoyés et bornés', () => {
+    const d = analyserDemande({ page: 'dispo', name: ' Anna ', email: 'a@b.de', phone: '', message: 'x'.repeat(5000), arrivee: '2027-02-04', depart: '2027-02-07', personnes: '3', langue: 'de', telegram_le: 'x' });
+    assert.equal(d.message.length, 3000);
+    delete d.message;
+    assert.deepEqual(d, { page: 'dispo', nom: 'Anna', email: 'a@b.de', telephone: null, arrivee: '2027-02-04', depart: '2027-02-07', personnes: 3, langue: 'de' });
+});
+
+test('demande : contact sans dates accepté, email ou dates invalides refusés', () => {
+    const base = { page: 'contact', name: 'A', email: 'a@b.fr' };
+    assert.equal(analyserDemande(base).arrivee, null);
+    for (const faux of [{ email: 'rien' }, { name: '  ' }, { page: 'dispo' }, { page: 'dispo', arrivee: '2027-02-07', depart: '2027-02-04' }]) {
+        assert.throws(() => analyserDemande({ ...base, ...faux }), { status: 400 });
+    }
 });

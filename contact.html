@@ -40,6 +40,7 @@
     <script src="scripts/contact-translations.js" defer></script>
     <script src="scripts/applyTranslations.js" defer></script>
     <script src="scripts/ui.js" defer></script>
+    <script src="scripts/envoi-demande.js" defer></script>
 </head>
 <body>
 
@@ -165,20 +166,12 @@
                 submitButton.textContent = t('formStatusSending', "Envoi en cours...");
                 statusText.textContent = "";
 
-                fetch(form.action, {
-                  method: 'POST',
-                  body: new FormData(form),
-                  headers: { 'Accept': 'application/json' }
-                }).then(response => {
-                  if (response.ok) {
-                    statusText.textContent = t('formStatusSuccess', "Message envoyé avec succès ! Redirection...");
-                    setTimeout(() => {
-                      // Chemin absolu : merci.html n'existe qu'à la racine (la page est aussi servie depuis /en/, /de/…)
-                      window.location.href = '/merci.html';
-                    }, 1000);
-                  } else {
-                    throw new Error("Erreur lors de l'envoi");
-                  }
+                envoyerDemande('contact', form.action, new FormData(form), { langue: lang }).then(() => {
+                  statusText.textContent = t('formStatusSuccess', "Message envoyé avec succès ! Redirection...");
+                  setTimeout(() => {
+                    // Chemin absolu : merci.html n'existe qu'à la racine (la page est aussi servie depuis /en/, /de/…)
+                    window.location.href = '/merci.html';
+                  }, 1000);
                 }).catch(error => {
                   statusText.textContent = t('formStatusError', "Une erreur est survenue.");
                   console.error(error);

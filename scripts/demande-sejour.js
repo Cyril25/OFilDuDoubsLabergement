@@ -120,9 +120,8 @@
 
             bouton.disabled = true;
             statut.textContent = t('ds_envoi');
-            fetch(form.action, { method: 'POST', body: donnees, headers: { Accept: 'application/json' } })
-                .then((r) => {
-                    if (!r.ok) throw new Error('HTTP ' + r.status);
+            envoyerDemande('dispo', form.action, donnees, { arrivee: choix.arrivee, depart: choix.depart })
+                .then(() => {
                     statut.textContent = t('ds_succes');
                     // merci.html n'existe qu'à la racine
                     setTimeout(() => { location.href = '/merci.html'; }, 1000);

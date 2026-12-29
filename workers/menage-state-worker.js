@@ -17,6 +17,10 @@
  * Compatibilité :
  *   GET  /       → { _lastCheckout, info_<arrivée>: {...} }, lu par le notifieur Telegram
  *
+ * Demandes des visiteurs (D1, table `demandes`) :
+ *   POST   /demandes                    → enregistre une demande ; aucune lecture publique.
+ *                                         Le notifieur Telegram lit la table directement.
+ *
  * Autres :
  *   GET/PUT /dates, /messages, /agenda-images, /rando-overrides, /evolution (KV)
  *   GET  /ical   → flux iCal Airbnb + Booking fusionnés, blocs « Not available »
@@ -592,6 +596,62 @@ async function etatCompatible(env) {
     return etat;
 }
 
+// =====================================================================
+// DEMANDES DES VISITEURS (D1)
+// =====================================================================
+// Route publique : tout est borné et rien n'est jamais relu par le site.
+const DEMANDES_MAX_PAR_HEURE = 20;
+const DEMANDES_CONSERVATION_JOURS = 365;
+
+// Fonction pure (testée). Rend la demande nettoyée, ou lève une ErreurRequete.
+function analyserDemande(corps) {
+    const nom = texte(corps.name, 120);
+    const email = texte(corps.email, 200);
+    if (!nom || !email || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) throw new ErreurRequete(400, 'Nom ou email invalide');
+    const page = corps.page === 'dispo' ? 'dispo' : 'contact';
+    const demande = {
+        page, nom, email,
+        telephone: texte(corps.phone, 40),
+        message: texte(corps.message, 3000),
+        arrivee: null, depart: null, personnes: null,
+        langue: /^[a-z]{2}$/.test(corps.langue || '') ? corps.langue : null,
+    };
+    if (page === 'dispo') {
+        if (!dateValide(corps.arrivee) || !dateValide(corps.depart) || corps.depart <= corps.arrivee) {
+            throw new ErreurRequete(400, 'Dates invalides');
+        }
+        demande.arrivee = corps.arrivee;
+        demande.depart = corps.depart;
+        const personnes = parseInt(corps.personnes, 10);
+        demande.personnes = personnes >= 1 && personnes <= 20 ? personnes : null;
+    }
+    return demande;
+}
+
+async function enregistrerDemande(request, env) {
+    if (request.method !== 'POST') throw new ErreurRequete(405, 'Méthode non autorisée');
+    const corps = await lireCorps(request);
+    // Champ piège rempli : un robot. On répond « ok » sans rien garder.
+    if (corps.website) return { ok: true };
+    const d = analyserDemande(corps);
+
+    const maintenant = Date.now();
+    const { n } = await env.DB.prepare('SELECT count(*) AS n FROM demandes WHERE le > ?1')
+        .bind(new Date(maintenant - 3600000).toISOString()).first();
+    if (n >= DEMANDES_MAX_PAR_HEURE) throw new ErreurRequete(429, 'Trop de demandes');
+
+    await env.DB.batch([
+        env.DB.prepare(
+            `INSERT INTO demandes (le, page, nom, email, telephone, message, arrivee, depart, personnes, langue)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)`
+        ).bind(new Date(maintenant).toISOString(), d.page, d.nom, d.email, d.telephone, d.message,
+            d.arrivee, d.depart, d.personnes, d.langue),
+        env.DB.prepare('DELETE FROM demandes WHERE le < ?1')
+            .bind(new Date(maintenant - DEMANDES_CONSERVATION_JOURS * 86400000).toISOString()),
+    ]);
+    return { ok: true };
+}
+
 export default {
     async fetch(request, env, ctx) {
         const corsHeaders = getCorsHeaders(request);
@@ -601,6 +661,17 @@ export default {
         // Preflight CORS
         if (request.method === 'OPTIONS') {
             return new Response(null, { status: 204, headers: corsHeaders });
+        }
+
+        // ============ Route /demandes (formulaires du site) ============
+        if (path === '/demandes') {
+            try {
+                return jsonResponse(await enregistrerDemande(request, env), 200, corsHeaders);
+            } catch (e) {
+                if (e instanceof ErreurRequete) return jsonResponse({ error: e.message }, e.status, corsHeaders);
+                console.error('demandes', e);
+                return jsonResponse({ error: 'Erreur serveur' }, 500, corsHeaders);
+            }
         }
 
         // ============ Route /dates ============
@@ -828,4 +899,4 @@ export default {
 };
 
 // Pour les tests (node --test workers/menage-state-worker.test.mjs) ; ignoré par le runtime Workers.
-export { restituerBlocsRognes, isOneDayBlock, updateCheckoutsFromFeed };
+export { restituerBlocsRognes, isOneDayBlock, updateCheckoutsFromFeed, analyserDemande };
