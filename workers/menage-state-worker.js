@@ -16,7 +16,6 @@
  *
  * Compatibilité :
  *   GET  /       → { _lastCheckout, info_<arrivée>: {...} }, lu par le notifieur Telegram
- *   PUT  /       → ancienne page : seules les validations récentes sont reprises (temporaire)
  *
  * Autres :
  *   GET/PUT /dates, /messages, /agenda-images, /rando-overrides, /evolution (KV)
@@ -593,34 +592,6 @@ async function etatCompatible(env) {
     return etat;
 }
 
-// ⚠ TEMPORAIRE — à retirer après le 30/09/2026.
-// PUT / venait de l'ancienne page, qui renvoyait l'état entier. Un téléphone
-// resté sur un onglet ouvert avant la bascule peut encore l'envoyer : on en
-// reprend UNIQUEMENT les validations « fait » des 14 derniers jours, sur des
-// lignes pas encore validées. Rien d'autre n'est lu, rien n'est jamais effacé.
-async function repriseAnciennePage(env, corps) {
-    const limite = new Date(Date.parse(aujourdhuiParis()) - 14 * 86400000).toISOString().slice(0, 10);
-    let reprises = 0;
-    for (const [cle, entree] of Object.entries(corps || {})) {
-        if (!cle.startsWith('slot_') || !entree || entree.status !== 'done') continue;
-        if (!dateValide(entree.endDate) || entree.endDate < limite) continue;
-        const le = typeof entree.updatedAt === 'string' && !isNaN(Date.parse(entree.updatedAt))
-            ? new Date(entree.updatedAt).toISOString() : new Date().toISOString();
-        const resultat = await ecrireFait(env, {
-            arrivee: entree.endDate,
-            debut: dateValide(entree.startDate) ? entree.startDate : null,
-            le,
-            par: texte(entree.doneBy, 60),
-            forcer: false,
-        }).run();
-        if (resultat.meta.changes > 0) {
-            reprises++;
-            await journal(env, entree.endDate, 'fait (ancienne page)', { cle, par: entree.doneBy, le }).run();
-        }
-    }
-    return reprises;
-}
-
 export default {
     async fetch(request, env, ctx) {
         const corsHeaders = getCorsHeaders(request);
@@ -850,17 +821,6 @@ export default {
         // GET : ancien format, reconstruit depuis D1 (lu par le notifieur Telegram)
         if (request.method === 'GET') {
             return jsonResponse(await etatCompatible(env), 200, corsHeaders);
-        }
-
-        // PUT : ancienne page ménage restée ouverte (voir repriseAnciennePage).
-        // La clé KV `menage_state` n'est plus jamais écrite : c'est l'archive.
-        if (request.method === 'PUT') {
-            try {
-                const reprises = await repriseAnciennePage(env, JSON.parse(await request.text()));
-                return jsonResponse({ ok: true, reprises, avertissement: 'Page ménage périmée : recharger la page.' }, 200, corsHeaders);
-            } catch (e) {
-                return jsonResponse({ error: 'JSON invalide' }, 400, corsHeaders);
-            }
         }
 
         return new Response('Method not allowed', { status: 405, headers: corsHeaders });
