@@ -1556,6 +1556,8 @@ header .header-sub {
 .loc-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px 48px; max-width: 900px; margin-left: auto; margin-right: auto; }
 .loc-grid li { justify-content: flex-start; }
 .loc-grid .loc-dist { margin-left: auto; font-weight: bold; color: var(--primary-color); white-space: nowrap; }
+/* Titre long (page Logement) : tient sur deux lignes, trois sur mobile */
+header h1.h1-long { font-size: clamp(1.35rem, 3.6vw, 2.5rem); letter-spacing: 2px; line-height: 1.25; }
 .cta-center { text-align: center; }
 .btn-cta { font-size: 1.1rem; padding: 14px 32px; }
 .loc-more { color: var(--primary-color); font-weight: bold; text-decoration: none; }
