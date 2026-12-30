@@ -21,12 +21,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const AIRBNB = { note: 5.0, avis: 39, superhote: true, coupDeCoeur: true };   // statuts réévalués par Airbnb : passer à false si perdus
     const airbnbTextes = {
         fr: ["Note de nos voyageurs sur Airbnb", "avis", "Voir les avis", "Superhôte", "Coup de cœur voyageurs"],
-        en: ["Our guests' rating on Airbnb", "reviews", "Read the reviews", "Superhost", "Guest favourite"],
+        en: ["Our guests' rating on Airbnb", "reviews", "Read the reviews", "Superhost", "Guest Favourite"],
         de: ["Bewertung unserer Gäste auf Airbnb", "Bewertungen", "Bewertungen lesen", "Superhost", "Gäste-Favorit"],
         nl: ["Beoordeling van onze gasten op Airbnb", "beoordelingen", "Beoordelingen lezen", "Superhost", "Favoriet van gasten"],
-        es: ["Valoración de nuestros huéspedes en Airbnb", "reseñas", "Ver las reseñas", "Superanfitrión", "Favorito entre huéspedes"],
+        es: ["Valoración de nuestros huéspedes en Airbnb", "reseñas", "Ver las reseñas", "Superanfitrión", "Recomendación del viajero"],
         it: ["Valutazione dei nostri ospiti su Airbnb", "recensioni", "Leggi le recensioni", "Superhost", "Amato dagli ospiti"],
-        pt: ["Classificação dos nossos hóspedes no Airbnb", "avaliações", "Ver as avaliações", "Superhost", "Preferido dos hóspedes"]
+        pt: ["Classificação dos nossos hóspedes no Airbnb", "avaliações", "Ver as avaliações", "Superhost", "Favorito dos hóspedes"]
     };
     const badgeBooking = document.querySelector('.footer-col img[src*="traveller-review-awards"]');
     if (badgeBooking) {
