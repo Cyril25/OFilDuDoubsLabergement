@@ -898,6 +898,26 @@ footer {
 
 .footer-airbnb:hover { background: rgba(255,255,255,0.2); transform: translateY(-2px); text-decoration: none !important; }
 
+/* Note Airbnb : encart maison, même format que le badge Booking au-dessus (1280x900) */
+.footer-col > a.airbnb-note {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    aspect-ratio: 1280 / 900;
+    margin: 16px 0 0;
+    padding: 6%;
+    background: #d42f4d;
+    color: #fff;
+    text-align: left;
+}
+.footer-col > a.airbnb-note:hover { padding-left: 6%; background: #bd2743; text-decoration: none; }
+.airbnb-note-titre { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+.airbnb-note-chiffre { font-size: 3rem; font-weight: 700; line-height: 1; }
+.airbnb-note-chiffre small { font-size: 1.1rem; font-weight: 400; }
+.airbnb-note-bas { font-size: 0.9rem; }
+
 .footer-bottom {
     border-top: 1px solid rgba(255,255,255,0.1);
     margin-top: 50px;
