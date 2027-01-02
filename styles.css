@@ -1051,6 +1051,11 @@ a.glightbox img.room-image { cursor: zoom-in; }
 .contact-quick-item i { font-size: 1.2rem; }
 .contact-quick-sep { width: 1px; background: #c8e6f5; align-self: stretch; }
 
+/* === DISPO : réservation en direct === */
+.resa-directe { background: var(--accent-color); border-left: 4px solid var(--primary-color); border-radius: 8px; padding: 1rem 1.5rem; max-width: 760px; margin: 0 auto 1.5rem; text-align: center; }
+.resa-directe h3 { font-family: var(--font-title); color: var(--primary-color); margin: 0 0 0.3rem; }
+.resa-directe p { margin: 0; }
+
 /* === DISPO : section tarifs === */
 .rates-section { padding: 2rem 0 1rem; }
 .rates-section h2 { font-family: var(--font-title); color: var(--primary-color); text-align: center; font-size: 2rem; margin-bottom: 0.4rem; }
